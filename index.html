@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayesha Shaheen | Graphic Designer — Social Media & Book Covers</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Outfit for crisp geometric display typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0c100f',
+            charcoal: '#111615',
+            mint: '#24d3b5',
+            mintLight: '#8af3e0',
+            emeraldPill: '#142c28',
+            socialPill: '#1a2120',
+          },
+          fontFamily: {
+            display: ['Outfit', 'Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-base: #0c100f;
+      --bg-surface: #111615;
+      --mint: #24d3b5;
+      --mint-glow: rgba(36, 211, 181, 0.35);
+      --emerald-pill: #142c28;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient top-center emerald glow & ultra-subtle diagonal micro-stripe texture matching the video */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 50% 12%, rgba(36, 211, 181, 0.16) 0%, rgba(16, 46, 41, 0.14) 36%, rgba(12, 16, 15, 0.98) 72%),
+        #0c100f;
+    }
+
+    .micro-texture {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.25;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.015) 0px,
+        rgba(255, 255, 255, 0.015) 1px,
+        transparent 1px,
+        transparent 6px
+      );
+    }
+
+    /* Top Scroll Progress Indicator (Echoing video's mint progress bar) */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, #19b89c, #24d3b5, #8af3e0);
+      box-shadow: 0 0 12px rgba(36, 211, 181, 0.8);
+      z-index: 100;
+      transition: width 0.08s ease-out;
+    }
+
+    /* Glowing Portrait Circle matching video Frame 0:04 */
+    .portrait-ring {
+      background: radial-gradient(circle at 50% 42%, #b5fbf0 0%, #6ee7d2 45%, #24d3b5 85%, #129982 100%);
+      border: 3px solid #24d3b5;
+      box-shadow:
+        0 0 45px rgba(36, 211, 181, 0.38),
+        inset 0 0 24px rgba(12, 16, 15, 0.25);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+
+    .portrait-ring:hover {
+      transform: scale(1.02);
+      box-shadow:
+        0 0 60px rgba(36, 211, 181, 0.52),
+        inset 0 0 24px rgba(12, 16, 15, 0.2);
+    }
+
+    /* Blinking cursor for "I specialize in..." search bar */
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background-color: #24d3b5;
+      margin-left: 3px;
+      vertical-align: -0.18em;
+      animation: blinkCursor 0.9s infinite;
+    }
+
+    /* Skill Pill Styling (Frame 0:11) */
+    .skill-pill {
+      background-color: #142c28;
+      border: 1.5px solid #24d3b5;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(138, 243, 224, 0.12);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .skill-pill:hover {
+      background-color: #193833;
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(36, 211, 181, 0.22);
+    }
+
+    /* Social Link Pill Styling (Frame 0:25) */
+    .social-pill-card {
+      background-color: #1a2120;
+      border: 1px solid rgba(36, 211, 181, 0.16);
+      border-radius: 14px;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .social-pill-card:hover {
+      background-color: #1f2927;
+      border-color: #24d3b5;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(36, 211, 181, 0.16);
+    }
+
+    /* Portfolio Cards Hover & Reveal */
+    .portfolio-card {
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #141918;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-6px) scale(1.015);
+      border-color: rgba(36, 211, 181, 0.65);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55), 0 0 24px rgba(36, 211, 181, 0.18);
+    }
+
+    /* Staggered Scroll Entrance Animations */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .typing-cursor {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-mint selection:text-obsidian">
+  <!-- Ambient Background Layers -->
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="micro-texture" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" role="progressbar" aria-label="Page scroll progress"></div>
+
+  <!-- Sticky Glassmorphism Navigation -->
+  <header class="sticky top-0 z-40 border-b border-white/[0.06] bg-[#0c100f]/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+      <a href="#top" class="font-display text-xl font-black tracking-tight text-white sm:text-2xl">
+        AYESHA<span class="text-mint">.</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden items-center gap-8 text-sm font-medium text-zinc-300 md:flex">
+        <a href="#about" class="transition hover:text-mint">About</a>
+        <a href="#skills" class="transition hover:text-mint">Skills</a>
+        <a href="#book-covers" class="transition hover:text-mint">Book Covers</a>
+        <a href="#social-posts" class="transition hover:text-mint">Social Posts</a>
+        <a href="#contact" class="rounded-full border border-mint/50 bg-emeraldPill px-4 py-1.5 font-semibold text-mint transition hover:bg-mint hover:text-obsidian">
+          Hire Me
+        </a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 p-2.5 text-zinc-200 transition hover:border-mint hover:text-mint md:hidden">
+        <svg id="hamburger-icon" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="close-icon" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden border-t border-white/[0.06] bg-[#0e1312] px-5 py-4 md:hidden">
+      <nav class="flex flex-col space-y-3 text-sm font-medium text-zinc-200">
+        <a href="#about" class="mobile-nav-link rounded-lg px-3 py-2 transition hover:bg-white/5 hover:text-mint">About</a>
+        <a href="#skills" class="mobile-nav-link rounded-lg px-3 py-2 transition hover:bg-white/5 hover:text-mint">Skills</a>
+        <a href="#book-covers" class="mobile-nav-link rounded-lg px-3 py-2 transition hover:bg-white/5 hover:text-mint">Book Covers</a>
+        <a href="#social-posts" class="mobile-nav-link rounded-lg px-3 py-2 transition hover:bg-white/5 hover:text-mint">Social Posts</a>
+        <a href="#contact" class="mobile-nav-link mt-1 inline-flex items-center justify-center rounded-full border border-mint/60 bg-emeraldPill px-4 py-2.5 font-semibold text-mint transition hover:bg-mint hover:text-obsidian">
+          Hire Me
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SECTION 1: Video Intro Hook & Hero Split Identity -->
+    <section id="about" class="mx-auto max-w-6xl px-5 pt-12 pb-20 sm:px-8 sm:pt-16 md:pt-20 md:pb-28">
+      <!-- Top Video Intro Hook: "Looking for a Graphic Designer?" -->
+      <div class="reveal-item mb-14 text-center sm:mb-20">
+        <p class="font-display text-lg font-normal tracking-wide text-zinc-200 sm:text-2xl">
+          Looking for a
+        </p>
+        <h2 class="mt-1 font-display text-3xl font-black tracking-tight text-white sm:text-5xl md:text-[54px] md:leading-tight">
+          Graphic <span class="text-mint">Designer?</span>
+        </h2>
+        <div class="mx-auto mt-3.5 h-[4px] w-48 rounded-full bg-mint shadow-[0_0_16px_rgba(36,211,181,0.75)] sm:w-64"></div>
+      </div>
+
+      <!-- Main Hero Split Card (Circular Portrait Left + Name & CTA Right) -->
+      <div class="reveal-item mx-auto flex max-w-4xl flex-col items-center justify-center gap-12 md:flex-row md:gap-16 lg:gap-20">
+        <!-- Left: Circular Portrait with Glowing Mint Backdrop + "3+ years of experience" Badge -->
+        <div class="relative flex flex-col items-center">
+          <div class="portrait-ring relative h-64 w-64 overflow-hidden rounded-full sm:h-72 sm:w-72">
+            <!-- Custom uploaded photo preview (hidden until user uploads) -->
+            <img id="custom-avatar-img" src="" alt="Ayesha Shaheen Portrait" class="hidden h-full w-full object-cover object-top" />
+
+            <!-- Default Stylized Niqab Designer Illustration matching the video's exact look -->
+            <svg id="default-avatar-svg" viewBox="0 0 300 300" class="h-full w-full" aria-label="Ayesha Shaheen Illustrated Portrait">
+              <defs>
+                <linearGradient id="hijabGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0b5c50" />
+                  <stop offset="50%" stop-color="#063e36" />
+                  <stop offset="100%" stop-color="#032621" />
+                </linearGradient>
+                <linearGradient id="niqabGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#131817" />
+                  <stop offset="100%" stop-color="#080b0a" />
+                </linearGradient>
+                <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#f3c6a5" />
+                  <stop offset="100%" stop-color="#dfa782" />
+                </linearGradient>
+              </defs>
+
+              <!-- Outer Emerald Hijab Drape & Shoulders -->
+              <path d="M48 295 C52 225, 78 188, 92 150 C96 86, 118 52, 150 52 C182 52, 204 86, 208 150 C222 188, 248 225, 252 295 Z" fill="url(#hijabGrad)" />
+              <!-- Subtle Hijab Fold Highlights -->
+              <path d="M96 145 C86 195, 75 235, 72 295" fill="none" stroke="#147a6b" stroke-width="3" opacity="0.55" />
+              <path d="M204 145 C214 195, 225 235, 228 295" fill="none" stroke="#021915" stroke-width="3" opacity="0.65" />
+
+              <!-- Inner Face Opening -->
+              <ellipse cx="150" cy="128" rx="44" ry="52" fill="url(#skinGrad)" />
+
+              <!-- Hijab Forehead Wrap -->
+              <path d="M104 118 C108 78, 130 66, 150 66 C170 66, 192 78, 196 118 C178 106, 122 106, 104 118 Z" fill="#05332c" />
+
+              <!-- Expressive Eyebrows & Eyes -->
+              <path d="M122 114 Q132 109 142 113" fill="none" stroke="#1e1612" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M158 113 Q168 109 178 114" fill="none" stroke="#1e1612" stroke-width="2.6" stroke-linecap="round" />
+
+              <!-- Left Eye -->
+              <ellipse cx="132" cy="123" rx="8.5" ry="5" fill="#ffffff" />
+              <circle cx="132" cy="123" r="4.2" fill="#231712" />
+              <circle cx="133.5" cy="121.5" r="1.3" fill="#ffffff" />
+              <path d="M123 122 Q132 116 141 122" fill="none" stroke="#120d0b" stroke-width="2.2" stroke-linecap="round" />
+
+              <!-- Right Eye -->
+              <ellipse cx="168" cy="123" rx="8.5" ry="5" fill="#ffffff" />
+              <circle cx="168" cy="123" r="4.2" fill="#231712" />
+              <circle cx="169.5" cy="121.5" r="1.3" fill="#ffffff" />
+              <path d="M159 122 Q168 116 177 122" fill="none" stroke="#120d0b" stroke-width="2.2" stroke-linecap="round" />
+
+              <!-- Black Niqab Veil -->
+              <path d="M105 133 Q150 138 195 133 L202 225 Q150 245 98 225 Z" fill="url(#niqabGrad)" />
+              <!-- Subtle Nose Bridge Contour on Niqab -->
+              <path d="M150 136 L150 156" stroke="#222927" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
+              <path d="M114 146 Q150 152 186 146" fill="none" stroke="#1d2422" stroke-width="1.5" opacity="0.6" />
+            </svg>
+
+            <!-- Subtle Quick Photo Upload Trigger on Hover -->
+            <label for="avatar-upload" title="Preview your own photo" class="absolute top-3 right-3 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-obsidian/80 text-mint opacity-80 backdrop-blur-sm transition hover:scale-110 hover:opacity-100">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <input id="avatar-upload" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+
+          <!-- Overlapping Bottom Badge: "3+ years of experience" -->
+          <div class="-mt-7 z-10 rounded-[14px] border border-white/10 bg-[#0b0f0e] px-5 py-2.5 text-center shadow-[0_10px_28px_rgba(0,0,0,0.75)]">
+            <div class="font-display text-2xl font-black leading-none text-white sm:text-[26px]">3+</div>
+            <div class="mt-1 text-[11px] font-medium leading-tight tracking-wide text-zinc-300">
+              years of<br />experience
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Identity Stack & CTA Buttons -->
+        <div class="text-center md:text-left">
+          <p class="font-display text-xl font-normal text-zinc-200 sm:text-2xl">
+            Hi, I’m
+          </p>
+          <h1 class="mt-1 font-display text-5xl font-black uppercase leading-[0.96] tracking-tight sm:text-6xl lg:text-[72px]">
+            <span class="block text-mint">AYESHA</span>
+            <span class="block text-white">SHAHEEN</span>
+          </h1>
+          <p class="mt-4 text-sm font-medium tracking-wide text-zinc-300 sm:text-base lg:text-lg">
+            Graphic Designer <span class="mx-1 text-mint">|</span> Social Media &amp; Book Covers
+          </p>
+          <div class="mt-7 flex flex-wrap items-center justify-center gap-3.5 md:justify-start">
+            <a href="#book-covers" class="inline-flex items-center gap-2 rounded-full bg-mint px-7 py-3.5 font-display text-base font-extrabold tracking-tight text-obsidian shadow-[0_8px_28px_rgba(36,211,181,0.35)] transition hover:-translate-y-0.5 hover:bg-mintLight">
+              see my work <span aria-hidden="true">&#9654;</span>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 rounded-full border border-mint/45 bg-emeraldPill/80 px-6 py-3.5 font-display text-base font-bold text-white transition hover:-translate-y-0.5 hover:border-mint hover:text-mint">
+              Start a Design Project
+              <svg class="h-4 w-4 text-mint" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Specializations ("I specialize in...") -->
+    <section id="skills" class="mx-auto max-w-4xl px-5 py-16 sm:px-8 sm:py-24">
+      <!-- Pill Search Bar Prompt -->
+      <div class="reveal-item mx-auto max-w-xl">
+        <div class="flex items-center rounded-full border-[1.5px] border-mint bg-[#0f1716]/90 px-7 py-3.5 shadow-[0_0_28px_rgba(36,211,181,0.16)] sm:px-9 sm:py-4">
+          <span id="specialize-text" class="font-display text-lg font-medium text-white sm:text-2xl">I specialize in...</span>
+          <span class="typing-cursor" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- 2-Column Grid of 6 Mint-Bordered Emerald Pills -->
+      <div class="mx-auto mt-10 grid max-w-2xl grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5">
+        <div class="reveal-item skill-pill flex items-center justify-center px-6 py-4 text-center">
+          <span class="font-display text-base font-bold text-white sm:text-lg">Social media design</span>
+        </div>
+        <div class="reveal-item skill-pill flex items-center justify-center px-6 py-4 text-center" style="transition-delay: 60ms;">
+          <span class="font-display text-base font-bold text-white sm:text-lg">Book cover design</span>
+        </div>
+        <div class="reveal-item skill-pill flex items-center justify-center px-6 py-4 text-center" style="transition-delay: 120ms;">
+          <span class="font-display text-base font-bold text-white sm:text-lg">Clean modern layouts</span>
+        </div>
+        <div class="reveal-item skill-pill flex items-center justify-center px-6 py-4 text-center" style="transition-delay: 180ms;">
+          <span class="font-display text-base font-bold text-white sm:text-lg">Brand-aligned visuals</span>
+        </div>
+        <div class="reveal-item skill-pill flex items-center justify-center px-6 py-4 text-center" style="transition-delay: 240ms;">
+          <span class="font-display text-base font-bold text-white sm:text-lg">Adobe Photoshop</span>
+        </div>
+        <div class="reveal-item skill-pill flex items-center justify-center px-6 py-4 text-center" style="transition-delay: 300ms;">
+          <span class="font-display text-base font-bold text-white sm:text-lg">Canva</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Book Covers Showcase ("Book covers that tell the story") -->
+    <section id="book-covers" class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+      <div class="reveal-item text-center">
+        <h2 class="font-display text-3xl font-black tracking-tight text-white sm:text-4xl md:text-5xl">
+          Book covers that <span class="text-mint">tell the story</span>
+        </h2>
+        <p class="mx-auto mt-3 max-w-xl text-sm text-zinc-400 sm:text-base">
+          Click any cover mockup to inspect the typography, atmosphere, and composition in full detail.
+        </p>
+      </div>
+
+      <!-- 3x2 Responsive Grid of 6 Custom Book Cover Artworks -->
+      <div id="book-covers-grid" class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Cover 1: Sunset Love -->
+        <button type="button" data-type="book" data-index="0" class="reveal-item portfolio-card group relative aspect-[4/3] w-full text-left focus:outline-none focus:ring-2 focus:ring-mint">
+          <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#2a2726] via-[#1c1a19] to-[#121110] p-5">
+            <!-- Realistic Book Mockup -->
+            <div class="relative h-full w-[52%] overflow-hidden rounded-r-md rounded-l-sm shadow-[12px_16px_28px_rgba(0,0,0,0.75)] transition-transform duration-500 group-hover:scale-105" style="background: linear-gradient(180deg, #2b1829 0%, #9b3a34 38%, #f59442 62%, #1d151c 100%);">
+              <!-- Spine crease -->
+              <div class="absolute inset-y-0 left-0 w-2 bg-gradient-to-r from-black/50 via-white/20 to-transparent"></div>
+              <!-- Sun & Ocean Horizon -->
+              <div class="absolute top-[47%] left-1/2 h-14 w-14 -translate-x-1/2 rounded-full bg-[#ffe699] opacity-90 blur-[1px]"></div>
+              <div class="absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-b from-[#3d1c24] to-[#0f0b0e]"></div>
+              <!-- Couple Silhouette -->
+              <div class="absolute bottom-[36%] left-1/2 flex -translate-x-1/2 items-end gap-0.5">
+                <div class="h-7 w-2.5 rounded-t-full bg-[#120b0e]"></div>
+                <div class="h-6 w-2 rounded-t-full bg-[#120b0e]"></div>
+              </div>
+              <!-- Cover Typography -->
+              <div class="relative z-10 flex h-full flex-col justify-between p-3 text-center">
+                <div class="pt-1">
+                  <span class="block text-[7px] uppercase tracking-[0.25em] text-amber-200/80">A Romance Novel</span>
+                  <h3 class="mt-0.5 font-serif text-xl font-bold italic leading-none text-white drop-shadow">Sunset<br /><span class="text-amber-300">Love</span></h3>
+                </div>
+                <p class="text-[7px] font-semibold uppercase tracking-[0.2em] text-amber-100/85">Author of Summer With You</p>
+              </div>
+            </div>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-obsidian/95 via-obsidian/70 to-transparent px-4 py-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <div>
+              <p class="font-display text-sm font-bold text-white">Sunset Love</p>
+              <p class="text-xs text-mint">Contemporary Romance</p>
+            </div>
+            <span class="rounded-full bg-mint/20 px-2.5 py-1 text-[11px] font-semibold text-mint">Preview</span>
+          </div>
+        </button>
+
+        <!-- Cover 2: Among the Black and the Freeze -->
+        <button type="button" data-type="book" data-index="1" class="reveal-item portfolio-card group relative aspect-[4/3] w-full text-left focus:outline-none focus:ring-2 focus:ring-mint" style="transition-delay: 70ms;">
+          <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#272324] via-[#191617] to-[#100e0f] p-5">
+            <div class="relative h-full w-[52%] overflow-hidden rounded-r-md rounded-l-sm shadow-[12px_16px_28px_rgba(0,0,0,0.75)] transition-transform duration-500 group-hover:scale-105" style="background: radial-gradient(circle at 50% 48%, #a62626 0%, #4d1014 55%, #120608 100%);">
+              <div class="absolute inset-y-0 left-0 w-2 bg-gradient-to-r from-black/60 via-white/15 to-transparent"></div>
+              <!-- Glowing Embers -->
+              <div class="absolute inset-0 opacity-40" style="background-image: radial-gradient(#ff9d6c 1px, transparent 1px); background-size: 18px 18px;"></div>
+              <!-- Silhouette Portrait -->
+              <div class="absolute bottom-0 left-1/2 h-24 w-20 -translate-x-1/2 rounded-t-full bg-gradient-to-t from-black via-[#1f090b] to-[#521519] opacity-90"></div>
+              <div class="relative z-10 flex h-full flex-col justify-between p-3 text-center">
+                <div>
+                  <p class="text-[6.5px] font-semibold uppercase tracking-[0.22em] text-red-200/75">Bestselling Dark Fantasy</p>
+                  <h3 class="mt-1 font-display text-xs font-black uppercase leading-tight tracking-wider text-white drop-shadow">
+                    AMONG THE BLACK<br /><span class="text-red-300">AND THE FREEZE</span>
+                  </h3>
+                </div>
+                <p class="text-[7px] uppercase tracking-[0.2em] text-red-200/80">Elena Vance</p>
+              </div>
+            </div>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-obsidian/95 via-obsidian/70 to-transparent px-4 py-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <div>
+              <p class="font-display text-sm font-bold text-white">Among the Black and the Freeze</p>
+              <p class="text-xs text-mint">Dark Fantasy &amp; Drama</p>
+            </div>
+            <span class="rounded-full bg-mint/20 px-2.5 py-1 text-[11px] font-semibold text-mint">Preview</span>
+          </div>
+        </button>
+
+        <!-- Cover 3: The Girl Behind the Cracks -->
+        <button type="button" data-type="book" data-index="2" class="reveal-item portfolio-card group relative aspect-[4/3] w-full text-left focus:outline-none focus:ring-2 focus:ring-mint" style="transition-delay: 140ms;">
+          <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#23282a] via-[#15191b] to-[#0c0f10] p-5">
+            <div class="relative h-full w-[52%] overflow-hidden rounded-r-md rounded-l-sm shadow-[12px_16px_28px_rgba(0,0,0,0.8)] transition-transform duration-500 group-hover:scale-105" style="background: radial-gradient(circle at 50% 55%, #1d6373 0%, #0b2933 52%, #050d12 100%);">
+              <div class="absolute inset-y-0 left-0 w-2 bg-gradient-to-r from-black/60 via-cyan-200/20 to-transparent"></div>
+              <!-- Glass Fracture Lines -->
+              <svg viewBox="0 0 100 140" class="absolute inset-0 h-full w-full opacity-45">
+                <path d="M50 0 L44 45 L15 70 M44 45 L82 65 M44 45 L55 105 L25 140 M55 105 L88 130" stroke="#7ce8ff" stroke-width="0.9" fill="none" />
+              </svg>
+              <div class="relative z-10 flex h-full flex-col justify-between p-3 text-center">
+                <div>
+                  <span class="font-serif text-xs italic text-cyan-200">The Girl</span>
+                  <h3 class="font-display text-base font-black uppercase leading-none tracking-tight text-white">BEHIND</h3>
+                  <span class="block text-[8px] font-bold uppercase tracking-[0.24em] text-cyan-300">THE CRACKS</span>
+                </div>
+                <p class="text-[7px] uppercase tracking-[0.22em] text-cyan-100/75">Psychological Thriller</p>
+              </div>
+            </div>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-obsidian/95 via-obsidian/70 to-transparent px-4 py-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <div>
+              <p class="font-display text-sm font-bold text-white">The Girl Behind the Cracks</p>
+              <p class="text-xs text-mint">Psychological Thriller</p>
+            </div>
+            <span class="rounded-full bg-mint/20 px-2.5 py-1 text-[11px] font-semibold text-mint">Preview</span>
+          </div>
+        </button>
+
+        <!-- Cover 4: BIG DEAL -->
+        <button type="button" data-type="book" data-index="3" class="reveal-item portfolio-card group relative aspect-[4/3] w-full text-left focus:outline-none focus:ring-2 focus:ring-mint" style="transition-delay: 210ms;">
+          <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#19222d] via-[#10161e] to-[#090d12] p-5">
+            <div class="relative h-full w-[52%] overflow-hidden rounded-r-md rounded-l-sm shadow-[12px_16px_28px_rgba(0,0,0,0.85)] transition-transform duration-500 group-hover:scale-105" style="background: linear-gradient(165deg, #1b365d 0%, #0d1b33 55%, #060c17 100%);">
+              <div class="absolute inset-y-0 left-0 w-2 bg-gradient-to-r from-black/60 via-sky-200/20 to-transparent"></div>
+              <!-- Subtle City Skyline Bars -->
+              <div class="absolute inset-x-3 bottom-3 flex h-16 items-end justify-between gap-1 opacity-30">
+                <div class="h-10 w-3 bg-sky-300"></div>
+                <div class="h-14 w-4 bg-sky-200"></div>
+                <div class="h-8 w-3 bg-sky-400"></div>
+                <div class="h-16 w-4 bg-sky-200"></div>
+                <div class="h-11 w-3 bg-sky-300"></div>
+              </div>
+              <div class="relative z-10 flex h-full flex-col justify-between p-3 text-center">
+                <p class="text-[6.5px] font-bold uppercase tracking-[0.25em] text-sky-300">Richard M. Vance</p>
+                <div class="my-auto">
+                  <h3 class="font-display text-2xl font-black uppercase leading-none tracking-tight text-white">
+                    BIG<br /><span class="text-sky-400">DEAL</span>
+                  </h3>
+                  <div class="mx-auto mt-1.5 h-0.5 w-8 bg-sky-400"></div>
+                </div>
+                <p class="text-[6.5px] uppercase tracking-[0.18em] text-slate-300">Power. Strategy. Ambition.</p>
+              </div>
+            </div>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-obsidian/95 via-obsidian/70 to-transparent px-4 py-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <div>
+              <p class="font-display text-sm font-bold text-white">Big Deal</p>
+              <p class="text-xs text-mint">Corporate Strategy &amp; Fiction</p>
+            </div>
+            <span class="rounded-full bg-mint/20 px-2.5 py-1 text-[11px] font-semibold text-mint">Preview</span>
+          </div>
+        </button>
+
+        <!-- Cover 5: The Last HOURGLASS -->
+        <button type="button" data-type="book" data-index="4" class="reveal-item portfolio-card group relative aspect-[4/3] w-full text-left focus:outline-none focus:ring-2 focus:ring-mint" style="transition-delay: 280ms;">
+          <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#23211d] via-[#161412] to-[#0c0b09] p-5">
+            <div class="relative h-full w-[52%] overflow-hidden rounded-r-md rounded-l-sm shadow-[12px_16px_28px_rgba(0,0,0,0.85)] transition-transform duration-500 group-hover:scale-105" style="background: radial-gradient(circle at 50% 52%, #3d311d 0%, #17130d 65%, #090806 100%);">
+              <div class="absolute inset-y-0 left-0 w-2 bg-gradient-to-r from-black/60 via-amber-200/20 to-transparent"></div>
+              <!-- Minimalist Golden Hourglass Icon -->
+              <svg viewBox="0 0 60 80" class="absolute top-1/2 left-1/2 h-16 w-12 -translate-x-1/2 -translate-y-1/2 opacity-85">
+                <path d="M14 10 H46 M14 70 H46 M18 10 C18 32, 42 48, 42 70 M42 10 C42 32, 18 48, 18 70" stroke="#e6b85c" stroke-width="2.2" fill="none" />
+                <polygon points="22,66 38,66 30,52" fill="#e6b85c" opacity="0.8" />
+              </svg>
+              <div class="relative z-10 flex h-full flex-col justify-between p-3 text-center">
+                <div>
+                  <span class="font-serif text-[10px] italic text-amber-200">The Last</span>
+                  <h3 class="font-display text-xs font-black uppercase tracking-[0.14em] text-amber-300">HOURGLASS</h3>
+                </div>
+                <p class="text-[6.5px] uppercase tracking-[0.2em] text-amber-100/70">Time Waits For No One</p>
+              </div>
+            </div>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-obsidian/95 via-obsidian/70 to-transparent px-4 py-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <div>
+              <p class="font-display text-sm font-bold text-white">The Last Hourglass</p>
+              <p class="text-xs text-mint">Historical Mystery</p>
+            </div>
+            <span class="rounded-full bg-mint/20 px-2.5 py-1 text-[11px] font-semibold text-mint">Preview</span>
+          </div>
+        </button>
+
+        <!-- Cover 6: WHISPERS OF THE DEEP -->
+        <button type="button" data-type="book" data-index="5" class="reveal-item portfolio-card group relative aspect-[4/3] w-full text-left focus:outline-none focus:ring-2 focus:ring-mint" style="transition-delay: 350ms;">
+          <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#172631] via-[#101a22] to-[#080d12] p-5">
+            <div class="relative h-full w-[52%] overflow-hidden rounded-r-md rounded-l-sm shadow-[12px_16px_28px_rgba(0,0,0,0.85)] transition-transform duration-500 group-hover:scale-105" style="background: linear-gradient(180deg, #174966 0%, #0b273b 52%, #04101a 100%);">
+              <div class="absolute inset-y-0 left-0 w-2 bg-gradient-to-r from-black/60 via-cyan-200/20 to-transparent"></div>
+              <!-- Underwater Light Rays & Waves -->
+              <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#02080d] to-transparent"></div>
+              <svg viewBox="0 0 100 30" class="absolute bottom-4 inset-x-0 w-full opacity-55">
+                <path d="M0 15 Q 25 5, 50 15 T 100 15" fill="none" stroke="#5ce1e6" stroke-width="1.5" />
+                <path d="M0 22 Q 25 12, 50 22 T 100 22" fill="none" stroke="#5ce1e6" stroke-width="1" />
+              </svg>
+              <div class="relative z-10 flex h-full flex-col justify-between p-3 text-center">
+                <div class="pt-1">
+                  <h3 class="font-display text-sm font-black uppercase leading-tight tracking-wider text-white">
+                    WHISPERS<br /><span class="text-[9px] font-semibold tracking-[0.24em] text-cyan-300">OF THE DEEP</span>
+                  </h3>
+                </div>
+                <p class="text-[6.5px] uppercase tracking-[0.2em] text-cyan-100/75">Maritime Suspense</p>
+              </div>
+            </div>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-obsidian/95 via-obsidian/70 to-transparent px-4 py-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <div>
+              <p class="font-display text-sm font-bold text-white">Whispers of the Deep</p>
+              <p class="text-xs text-mint">Oceanic Mystery &amp; Adventure</p>
+            </div>
+            <span class="rounded-full bg-mint/20 px-2.5 py-1 text-[11px] font-semibold text-mint">Preview</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Social Media Posts Showcase ("Social posts that stop the scroll") -->
+    <section id="social-posts" class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+      <div class="reveal-item text-center">
+        <h2 class="font-display text-3xl font-black tracking-tight text-white sm:text-4xl md:text-5xl">
+          Social posts that <span class="text-mint">stop the scroll</span>
+        </h2>
+        <p class="mx-auto mt-3 max-w-xl text-sm text-zinc-400 sm:text-base">
+          High-converting corporate &amp; commercial social media creatives engineered for clarity, authority, and brand trust.
+        </p>
+      </div>
+
+      <!-- 4x2 Responsive Grid of 8 Square (1:1) Social Media Creatives -->
+      <div class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Post 1: DELIVERY COMPANY SETUP IN QATAR -->
+        <button type="button" data-type="social" data-index="0" class="reveal-item portfolio-card group relative aspect-square w-full text-left focus:outline-none focus:ring-2 focus:ring-mint">
+          <div class="flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#0e2240] via-[#13325c] to-[#09162b] p-4">
+            <div class="flex items-center justify-between">
+              <span class="rounded bg-white/10 px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-sky-200">Al Meezan Services</span>
+              <span class="h-2 w-2 rounded-full bg-red-500"></span>
+            </div>
+            <div class="my-auto">
+              <span class="inline-block rounded bg-red-600 px-1.5 py-0.5 text-[8px] font-extrabold uppercase tracking-wider text-white">Fast Launch</span>
+              <h3 class="mt-1.5 font-display text-base font-black uppercase leading-tight text-white">
+                DELIVERY COMPANY<br /><span class="text-sky-300">SETUP IN QATAR</span>
+              </h3>
+              <div class="mt-2.5 space-y-1 text-[9px] font-medium text-slate-200">
+                <div class="flex items-center gap-1.5"><span class="text-mint">&#10003;</span> Company Formation</div>
+                <div class="flex items-center gap-1.5"><span class="text-mint">&#10003;</span> Bank Account Assistance</div>
+                <div class="flex items-center gap-1.5"><span class="text-mint">&#10003;</span> PRO &amp; Fleet Licensing</div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between border-t border-white/10 pt-2 text-[8px] font-semibold text-sky-200">
+              <span>DOHA, QATAR</span>
+              <span class="rounded bg-amber-400 px-2 py-0.5 font-bold text-slate-950">Start Today</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Post 2: BABY PASSPORT NICOP SERVICES -->
+        <button type="button" data-type="social" data-index="1" class="reveal-item portfolio-card group relative aspect-square w-full text-left focus:outline-none focus:ring-2 focus:ring-mint" style="transition-delay: 50ms;">
+          <div class="flex h-full w-full flex-col justify-between bg-gradient-to-b from-[#f4f7fb] to-[#e2e9f3] p-4 text-slate-900">
+            <div class="flex items-center justify-between">
+              <span class="rounded bg-[#0f294a] px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-white">Documentation Desk</span>
+              <span class="text-[9px] font-extrabold text-[#0f294a]">QATAR</span>
+            </div>
+            <div class="my-auto">
+              <h3 class="font-display text-base font-black uppercase leading-tight text-[#0d2340]">
+                BABY PASSPORT<br /><span class="text-[#1e5aa8]">NICOP SERVICES</span>
+              </h3>
+              <p class="mt-1.5 inline-block rounded bg-[#0d2340] px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-amber-300">
+                Required Documents
+              </p>
+              <ul class="mt-1.5 space-y-0.5 text-[9px] font-semibold text-slate-700">
+                <li>&bull; Newborn Birth Certificate</li>
+                <li>&bull; Parents Passport &amp; QID Copies</li>
+                <li>&bull; Marriage Certificate</li>
+              </ul>
+            </div>
+            <div class="rounded-lg bg-[#0d2340] px-2.5 py-1.5 text-center text-[8.5px] font-bold text-white">
+              Hassle-Free Processing &bull; Contact Us
+            </div>
+          </div>
+        </button>
+
+        <!-- Post 3: Company Setup Made Simple -->
+        <button type="button" data-type="social" data-index="2" class="reveal-item portfolio-card group relative aspect-square w-full text-left focus:outline-none focus:ring-2 focus:ring-mint" style="transition-delay: 100ms;">
+          <div class="flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#0c3b6e] via-[#135496] to-[#082447] p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-[8px] font-bold uppercase tracking-widest text-sky-200">Corporate Advisory</span>
+              <span class="rounded-full bg-amber-400/20 px-2 py-0.5 text-[8px] font-bold text-amber-300">100% Support</span>
+            </div>
+            <div class="my-auto">
+              <h3 class="font-display text-lg font-black leading-tight text-white">
+                Company Setup<br /><span class="text-amber-300">Made Simple</span>
+              </h3>
+              <p class="mt-2 text-[9px] leading-relaxed text-sky-100/85">
+                End-to-end commercial registration, licensing, and PRO clearance for entrepreneurs in Qatar.
+              </p>
+            </div>
+            <div class="flex items-center justify-between rounded-lg bg-white/10 px-3 py-1.5 backdrop-blur-sm">
+              <span class="text-[8.5px] font-bold text-white">Free Consultation</span>
+              <span class="text-xs font-black text-amber-300">&rarr;</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Post 4: GCC VISA SERVICES -->
+        <button type="button" data-type="social" data-index="3" class="reveal-item portfolio-card group relative aspect-square w-full text-left focus:outline-none focus:ring-2 focus:ring-mint" style="transition-delay: 150ms;">
+          <div class="flex h-full w-full flex-col justify-between bg-gradient-to-tr from-[#0a192f] via-[#112d4e] to-[#1d4e89] p-4">
+            <div class="flex items-center justify-between">
+              <span class="rounded bg-amber-400 px-2 py-0.5 text-[8px] font-black uppercase text-slate-950">Express Approval</span>
+              <span class="text-[8px] font-bold text-sky-200">GCC REGION</span>
+            </div>
+            <div class="my-auto">
+              <h3 class="font-display text-lg font-black uppercase leading-tight text-white">
+                GCC VISA<br /><span class="text-amber-300">SERVICES</span>
+              </h3>
+              <div class="mt-2.5 grid grid-cols-2 gap-1.5 text-[8.5px] font-bold">
+                <span class="rounded bg-white/10 px-2 py-1 text-center text-white">Family Visa</span>
+                <span class="rounded bg-white/10 px-2 py-1 text-center text-white">Business Visa</span>
+                <span class="rounded bg-white/10 px-2 py-1 text-center text-white">Work Visa</span>
+                <span class="rounded bg-white/10 px-2 py-1 text-center text-white">Tourist Visa</span>
+              </div>
+            </div>
+            <div class="border-t border-white/15 pt-2 text-center text-[8px] font-semibold tracking-wider text-sky-200">
+              FAST &bull; RELIABLE &bull; VERIFIED
+            </div>
+          </div>
+        </button>
+
+        <!-- Post 5: COMMERCIAL PERMIT OPERATE WITHOUT RESTRICTIONS! -->
+        <button type="button" data-type="social" data-index="4" class="reveal-item portfolio-card group relative aspect-square w-full text-left focus:outline-none focus:ring-2 focus:ring-mint" style="transition-delay: 200ms;">
+          <div class="flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#0b1320] via-[#142238] to-[#080d17] p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-[8px] font-bold uppercase tracking-widest text-amber-400">Legal Compliance</span>
+              <span class="h-1.5 w-6 rounded-full bg-amber-400"></span>
+            </div>
+            <div class="my-auto">
+              <h3 class="font-display text-base font-black uppercase leading-tight text-white">
+                COMMERCIAL<br /><span class="text-amber-400">PERMIT</span>
+              </h3>
+              <p class="mt-1 text-[10px] font-extrabold uppercase tracking-wide text-sky-200">
+                OPERATE WITHOUT RESTRICTIONS!
+              </p>
+              <p class="mt-2 text-[8.5px] leading-relaxed text-slate-300">
+                Secure municipal &amp; trade approvals smoothly with dedicated corporate specialists.
+              </p>
+            </div>
+            <div class="inline-flex w-fit items-center gap-1.5 rounded bg-amber-400 px-2.5 py-1 text-[8.5px] font-black uppercase text-slate-950">
+              Apply Now <span>&#9656;</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Post 6: BANK ACCOUNT ASSISTANCE -->
+        <button type="button" data-type="social" data-index="5" class="reveal-item portfolio-card group relative aspect-square w-full text-left focus:outline-none focus:ring-2 focus:ring-mint" style="transition-delay: 250ms;">
+          <div class="flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#10253f] via-[#1c3d63] to-[#0c1b2e] p-4">
+            <div class="flex items-center justify-between">
+              <span class="rounded border border-amber-300/40 px-2 py-0.5 text-[7.5px] font-bold uppercase text-amber-300">Corporate Banking</span>
+            </div>
+            <div class="my-auto border-l-2 border-amber-400 pl-3">
+              <h3 class="font-display text-base font-black uppercase leading-tight text-white">
+                BANK<br /><span class="text-amber-300">ACCOUNT</span><br />ASSISTANCE
+              </h3>
+              <p class="mt-2 text-[8.5px] text-slate-200">
+                Seamless corporate account opening with leading banks in Qatar.
+              </p>
+            </div>
+            <div class="flex items-center justify-between text-[8px] font-bold text-amber-300">
+              <span>ZERO DELAYS</span>
+              <span>BOOK CONSULTATION</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Post 7: YOUR BUSINESS 100% FOREIGN OWNERSHIP IN QATAR -->
+        <button type="button" data-type="social" data-index="6" class="reveal-item portfolio-card group relative aspect-square w-full text-left focus:outline-none focus:ring-2 focus:ring-mint" style="transition-delay: 300ms;">
+          <div class="flex h-full w-full flex-col justify-between bg-gradient-to-b from-[#09182c] via-[#10294a] to-[#071221] p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-[8px] font-bold uppercase tracking-wider text-amber-300">Investor Spotlight</span>
+              <span class="rounded bg-white/10 px-1.5 py-0.5 text-[8px] font-bold text-white">QATAR</span>
+            </div>
+            <div class="my-auto">
+              <p class="text-[9px] font-bold uppercase tracking-widest text-sky-300">YOUR BUSINESS</p>
+              <h3 class="mt-0.5 font-display text-base font-black uppercase leading-tight text-amber-400">
+                100% FOREIGN<br /><span class="text-white">OWNERSHIP IN QATAR</span>
+              </h3>
+              <p class="mt-1.5 text-[8.5px] text-slate-300">
+                Full equity control for international founders across eligible sectors.
+              </p>
+            </div>
+            <div class="rounded bg-amber-400 py-1 text-center text-[8.5px] font-black uppercase tracking-wider text-slate-950">
+              Registration Open
+            </div>
+          </div>
+        </button>
+
+        <!-- Post 8: SETUP YOUR BUSINESS IN QATAR -->
+        <button type="button" data-type="social" data-index="7" class="reveal-item portfolio-card group relative aspect-square w-full text-left focus:outline-none focus:ring-2 focus:ring-mint" style="transition-delay: 350ms;">
+          <div class="flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#0e1f36] via-[#173359] to-[#091424] p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-[8px] font-semibold italic text-amber-300">Get your visa &amp; license</span>
+              <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+            </div>
+            <div class="my-auto">
+              <h3 class="font-display text-lg font-black uppercase leading-tight text-white">
+                SETUP YOUR<br /><span class="text-amber-400">BUSINESS</span><br /><span class="text-sm font-bold tracking-wider text-sky-200">IN QATAR</span>
+              </h3>
+              <p class="mt-2 text-[8.5px] text-slate-300">
+                Complete A-to-Z company formation, trade license &amp; investor residency.
+              </p>
+            </div>
+            <div class="flex items-center justify-between border-t border-white/10 pt-2 text-[8px] font-bold text-white">
+              <span>AL MEEZAN GROUP</span>
+              <span class="text-amber-400">CALL TODAY</span>
+            </div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Contact & Social Links ("Let's make your brand look unforgettable") -->
+    <section id="contact" class="mx-auto max-w-4xl px-5 pt-16 pb-24 sm:px-8 sm:pt-24 sm:pb-32">
+      <div class="reveal-item text-center">
+        <h2 class="font-display text-3xl font-black leading-tight tracking-tight text-white sm:text-5xl md:text-[52px]">
+          Let’s make your brand<br />
+          <span class="text-white">look unforgettable</span>
+        </h2>
+      </div>
+
+      <!-- 2x2 Grid of Rounded Dark Social Pill Cards matching Video Frame 0:25 -->
+      <div class="mx-auto mt-12 grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+        <!-- Behance -->
+        <a href="https://www.behance.net/ayeshashaheen5" target="_blank" rel="noopener noreferrer" class="reveal-item social-pill-card group flex items-center justify-between px-6 py-4">
+          <div class="text-base sm:text-lg">
+            <span class="font-display font-bold text-mint">Behance</span>
+            <span class="ml-2 font-medium text-white">ayeshashaheen5</span>
+          </div>
+          <span class="text-xs text-zinc-400 transition-transform group-hover:translate-x-1 group-hover:text-mint">&#8599;</span>
+        </a>
+
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/ayesha_graphic7" target="_blank" rel="noopener noreferrer" class="reveal-item social-pill-card group flex items-center justify-between px-6 py-4" style="transition-delay: 80ms;">
+          <div class="text-base sm:text-lg">
+            <span class="font-display font-bold text-mint">Instagram</span>
+            <span class="ml-2 font-medium text-white">@ayesha_graphic7</span>
+          </div>
+          <span class="text-xs text-zinc-400 transition-transform group-hover:translate-x-1 group-hover:text-mint">&#8599;</span>
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/search/results/all/?keywords=Ayesha%20Shaheen" target="_blank" rel="noopener noreferrer" class="reveal-item social-pill-card group flex items-center justify-between px-6 py-4" style="transition-delay: 160ms;">
+          <div class="text-base sm:text-lg">
+            <span class="font-display font-bold text-mint">LinkedIn</span>
+            <span class="ml-2 font-medium text-white">Ayesha Shaheen</span>
+          </div>
+          <span class="text-xs text-zinc-400 transition-transform group-hover:translate-x-1 group-hover:text-mint">&#8599;</span>
+        </a>
+
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/search/top?q=Ayesha%20Shaheen" target="_blank" rel="noopener noreferrer" class="reveal-item social-pill-card group flex items-center justify-between px-6 py-4" style="transition-delay: 240ms;">
+          <div class="text-base sm:text-lg">
+            <span class="font-display font-bold text-mint">Facebook</span>
+            <span class="ml-2 font-medium text-white">Ayesha Shaheen</span>
+          </div>
+          <span class="text-xs text-zinc-400 transition-transform group-hover:translate-x-1 group-hover:text-mint">&#8599;</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-white/[0.06] bg-[#090c0b]/90 py-8 text-center text-xs text-zinc-400 sm:text-sm">
+    <div class="mx-auto max-w-6xl px-5">
+      <p>&copy; 2026 <span class="font-semibold text-white">Ayesha Shaheen</span> — Graphic Designer <span class="text-mint">|</span> Social Media &amp; Book Covers</p>
+    </div>
+  </footer>
+
+  <!-- Custom Toast Notification Banner (Replaces alert()) -->
+  <div id="toast-banner" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-6 rounded-full border border-mint/60 bg-[#121c1a] px-6 py-3 text-center text-sm font-semibold text-white opacity-0 shadow-[0_12px_32px_rgba(0,0,0,0.65)] transition-all duration-300"></div>
+
+  <!-- Interactive Lightbox Modal for Inspecting Book Covers & Social Creatives -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-lg overflow-hidden rounded-2xl border border-mint/40 bg-[#121817] shadow-[0_24px_60px_rgba(0,0,0,0.85)]">
+      <div class="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
+        <div>
+          <span id="modal-category" class="text-[11px] font-bold uppercase tracking-widest text-mint">Portfolio Piece</span>
+          <h3 id="modal-title" class="font-display text-lg font-bold text-white">Title</h3>
+        </div>
+        <button id="modal-close-btn" type="button" aria-label="Close Preview" class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-300 transition hover:border-mint hover:text-mint">
+          &#10005;
+        </button>
+      </div>
+      <div id="modal-preview-slot" class="flex items-center justify-center bg-[#0c100f] p-6"></div>
+      <div class="border-t border-white/10 px-5 py-4">
+        <p id="modal-desc" class="text-sm leading-relaxed text-zinc-300"></p>
+        <div class="mt-4 flex justify-end">
+          <button id="request-similar-btn" type="button" class="inline-flex items-center gap-2 rounded-full bg-mint px-5 py-2.5 font-display text-sm font-extrabold text-obsidian transition hover:bg-mintLight">
+            Request Similar Design <span aria-hidden="true">&#9654;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vanilla JS for Scroll Progress, Staggered Reveals, Mobile Menu, Avatar Upload, Inquiry Form & Lightbox -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Scroll Progress Indicator
+      const progressBar = document.getElementById('scroll-progress');
+      const updateProgress = () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = pct + '%';
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      // 2. Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const hamburgerIcon = document.getElementById('hamburger-icon');
+      const closeIcon = document.getElementById('close-icon');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', !isHidden);
+        hamburgerIcon.classList.toggle('hidden', isHidden);
+        closeIcon.classList.toggle('hidden', !isHidden);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          hamburgerIcon.classList.remove('hidden');
+          closeIcon.classList.add('hidden');
+        });
+      });
+
+      // 3. IntersectionObserver Staggered Entrance Animations
+      const revealItems = document.querySelectorAll('.reveal-item');
+      const observer = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      );
+      revealItems.forEach((item) => observer.observe(item));
+
+      // 4. Optional Live Portrait Upload Preview
+      const avatarUpload = document.getElementById('avatar-upload');
+      const customAvatarImg = document.getElementById('custom-avatar-img');
+      const defaultAvatarSvg = document.getElementById('default-avatar-svg');
+
+      avatarUpload.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          customAvatarImg.src = event.target.result;
+          customAvatarImg.classList.remove('hidden');
+          defaultAvatarSvg.classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // 5. On-Page Project Inquiry Form & Toast Notification
+      const inquiryForm = document.getElementById('project-inquiry-form');
+      const clientNameInput = document.getElementById('client-name');
+      const projectServiceSelect = document.getElementById('project-service');
+      const projectDetailsInput = document.getElementById('project-details');
+      const toastBanner = document.getElementById('toast-banner');
+      let toastTimer = null;
+
+      const showToast = (message) => {
+        toastBanner.textContent = message;
+        toastBanner.classList.remove('opacity-0', 'translate-y-6');
+        toastBanner.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.remove('opacity-100', 'translate-y-0');
+          toastBanner.classList.add('opacity-0', 'translate-y-6');
+        }, 3500);
+      };
+
+      inquiryForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = clientNameInput.value.trim() || 'Friend';
+        inquiryForm.reset();
+        showToast('Thank you, ' + name + '! Your design brief has been sent to Ayesha Shaheen.');
+      });
+
+      // 6. Lightbox Modal for Book Covers & Social Creatives
+      const modal = document.getElementById('lightbox-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const modalCategory = document.getElementById('modal-category');
+      const modalDesc = document.getElementById('modal-desc');
+      const modalPreviewSlot = document.getElementById('modal-preview-slot');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const requestSimilarBtn = document.getElementById('request-similar-btn');
+      let activePiece = null;
+
+      const portfolioMeta = {
+        book: [
+          {
+            title: 'Sunset Love',
+            category: 'Book Cover Design • Romance',
+            desc: 'Warm sunset gradient palette paired with romantic serif typography and silhouette storytelling designed to capture emotional warmth on bookstore shelves.'
+          },
+          {
+            title: 'Among the Black and the Freeze',
+            category: 'Book Cover Design • Dark Fantasy',
+            desc: 'High-contrast crimson and obsidian lighting with atmospheric ember textures crafted for dramatic dark fantasy storytelling.'
+          },
+          {
+            title: 'The Girl Behind the Cracks',
+            category: 'Book Cover Design • Psychological Thriller',
+            desc: 'Moody cyan lighting, fractured glass overlays, and bold condensed display type engineered to build immediate suspense.'
+          },
+          {
+            title: 'Big Deal',
+            category: 'Book Cover Design • Corporate Fiction',
+            desc: 'Clean geometric hierarchy and deep navy architectural tones conveying ambition, strategy, and executive authority.'
+          },
+          {
+            title: 'The Last Hourglass',
+            category: 'Book Cover Design • Historical Mystery',
+            desc: 'Minimalist golden line-art iconography set against a rich textured dark backdrop for timeless intrigue.'
+          },
+          {
+            title: 'Whispers of the Deep',
+            category: 'Book Cover Design • Oceanic Suspense',
+            desc: 'Deep sea gradients and rhythmic wave accents designed for mystery and maritime adventure readers.'
+          }
+        ],
+        social: [
+          {
+            title: 'Delivery Company Setup in Qatar',
+            category: 'Social Media Creative • Corporate',
+            desc: 'High-contrast promotional post designed with clear service checkmarks and bold typography to maximize lead conversions.'
+          },
+          {
+            title: 'Baby Passport & NICOP Services',
+            category: 'Social Media Creative • Documentation',
+            desc: 'Structured light-mode informational layout making document checklists effortless to scan on mobile feeds.'
+          },
+          {
+            title: 'Company Setup Made Simple',
+            category: 'Social Media Creative • Business Advisory',
+            desc: 'Brand-aligned royal blue and gold visual hierarchy tailored for entrepreneurs and corporate decision-makers.'
+          },
+          {
+            title: 'GCC Visa Services',
+            category: 'Social Media Creative • Travel & Immigration',
+            desc: 'Modular badge grid presenting multiple visa categories clearly within a single thumb-stopping square post.'
+          },
+          {
+            title: 'Commercial Permit — Operate Without Restrictions',
+            category: 'Social Media Creative • Legal & Licensing',
+            desc: 'Authoritative dark navy aesthetic with high-visibility amber callouts built to drive immediate inquiries.'
+          },
+          {
+            title: 'Bank Account Assistance',
+            category: 'Social Media Creative • Corporate Banking',
+            desc: 'Clean editorial left-border typography layout emphasizing speed, trust, and zero-delay onboarding.'
+          },
+          {
+            title: '100% Foreign Ownership in Qatar',
+            category: 'Social Media Creative • Investor Campaign',
+            desc: 'Bold headline hierarchy spotlighting key investor benefits for international business founders.'
+          },
+          {
+            title: 'Setup Your Business in Qatar',
+            category: 'Social Media Creative • Brand Campaign',
+            desc: 'Cohesive corporate visual identity combining crisp typography, clear value propositions, and strong CTA alignment.'
+          }
+        ]
+      };
+
+      document.querySelectorAll('.portfolio-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const type = card.getAttribute('data-type');
+          const index = Number(card.getAttribute('data-index'));
+          const info = portfolioMeta[type]?.[index];
+          if (!info) return;
+
+          activePiece = { type, title: info.title };
+          modalTitle.textContent = info.title;
+          modalCategory.textContent = info.category;
+          modalDesc.textContent = info.desc;
+
+          // Clone the visual artwork inside the clicked card for crisp preview
+          const visualNode = card.firstElementChild.cloneNode(true);
+          visualNode.classList.add('w-72', 'sm:w-80', 'rounded-xl', 'shadow-2xl', 'border', 'border-white/10');
+          if (type === 'book') {
+            visualNode.classList.add('aspect-[4/3]');
+          } else {
+            visualNode.classList.add('aspect-square');
+          }
+
+          modalPreviewSlot.innerHTML = '';
+          modalPreviewSlot.appendChild(visualNode);
+
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        });
+      });
+
+      const closeModal = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      requestSimilarBtn.addEventListener('click', () => {
+        const selected = activePiece;
+        closeModal();
+        if (selected) {
+          projectServiceSelect.value =
+            selected.type === 'book' ? 'Book Cover Design' : 'Social Media Design';
+          projectDetailsInput.value =
+            'Hi Ayesha! I loved "' + selected.title + '" from your portfolio and would like a similar custom design.';
+        }
+        const contactSection = document.getElementById('contact');
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => {
+          clientNameInput.focus({ preventScroll: true });
+        }, 550);
+      });
+
+      modalCloseBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+      });
+    });
+  </script>
+</body>
+</html>
